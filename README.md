@@ -16,7 +16,7 @@ A standalone Morphe patch source for YouTube **21.35.448**.
 - YouTube: `21.35.448`
 - Package: `com.google.android.youtube`
 - Morphe Patches: `2.9.0-dev.4`
-- Bundle version: `0.1.0`
+- Current bundle version: `0.1.1` (automated test pre-release)
 
 ## Installation
 
@@ -26,9 +26,15 @@ In Morphe Manager, open **Sources** → **+** → **Remote**, then add this repo
 
 The repository metadata is `patches-bundle.json`.
 
+## Build and release process
+
+Every successful build from the private `fix-six-runtime-verification` branch is automatically checked and published as a versioned GitHub pre-release. The `patches-bundle.json` metadata is updated to point Morphe Manager to the newest build. No manual MPP download or source URL change is needed for each test build.
+
+When a pre-release passes device testing, that same version can be promoted to a stable release. Earlier versions remain in GitHub Releases for rollback and comparison.
+
 ## Verification status
 
-The CI build completed successfully and the generated `.mpp` archive passed archive-integrity and patch-discovery checks. Actual behavior on a device has not yet been confirmed for all six patches. Do not treat the build checks as proof of runtime functionality.
+The current `v0.1.1` pre-release passed CI compilation, six-patch discovery, MPP archive-integrity, and resource checks. Actual behavior on a device has not yet been confirmed for all six patches. Build success is not proof of runtime functionality.
 
 ## Development
 
