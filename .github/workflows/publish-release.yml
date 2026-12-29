@@ -1,20 +1,17 @@
-name: Publish Morphe MPP release
+name: Publish successful Morphe MPP builds automatically
 
 on:
   push:
     branches: [main]
     paths:
       - ".github/workflows/publish-release.yml"
+  schedule:
+    - cron: "*/10 * * * *"
   workflow_dispatch:
-    inputs:
-      artifact_id:
-        description: "Artifact ID from the private build repository"
-        required: true
-        default: "18124535619"
-      version:
-        description: "Release version (without v)"
-        required: true
-        default: "0.1.0"
+
+concurrency:
+  group: publish-latest-morphe-mpp
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -23,31 +20,166 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Download verified MPP artifact from private build repository
+      - name: Find and download the latest successful private build
+        id: download
         env:
           GH_TOKEN: ${{ secrets.SOURCE_REPO_TOKEN }}
-          ARTIFACT_ID: ${{ inputs.artifact_id }}
+        shell: bash
         run: |
           set -euo pipefail
+
+          DEV_REPO="dlgudtjq123-collab/morphe-custom-patches"
+          DEV_BRANCH="fix-six-runtime-verification"
+          ARTIFACT_NAME="morphe-youtube-six-patches"
+
           if [ -z "${GH_TOKEN:-}" ]; then
             echo "Missing SOURCE_REPO_TOKEN repository secret." >&2
             exit 1
           fi
-          gh api "repos/dlgudtjq123-collab/morphe-custom-patches/actions/artifacts/${ARTIFACT_ID}/zip" > artifact.zip
-          unzip -t artifact.zip
-          mkdir extracted
-          unzip -j artifact.zip '*.mpp' -d extracted
-          test "$(find extracted -maxdepth 1 -type f -name '*.mpp' | wc -l)" -eq 1
-          cp extracted/*.mpp "patches-${{ inputs.version }}.mpp"
-          unzip -t "patches-${{ inputs.version }}.mpp"
 
-      - name: Create GitHub Release and upload MPP
+          latest_sha="$(gh api "repos/${DEV_REPO}/git/ref/heads/${DEV_BRANCH}" --jq '.object.sha')"
+          runs_json="$(gh api "repos/${DEV_REPO}/actions/runs?branch=${DEV_BRANCH}&status=completed&per_page=50")"
+          run_id="$(jq -r --arg sha "$latest_sha" '
+            [.workflow_runs[]
+              | select(.head_sha == $sha and .conclusion == "success")]
+            | sort_by(.run_number)
+            | last
+            | .id // empty
+          ' <<< "$runs_json")"
+
+          if [ -z "$run_id" ]; then
+            echo "No successful build exists yet for latest commit $latest_sha; skipping."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          artifact_json="$(gh api "repos/${DEV_REPO}/actions/runs/${run_id}/artifacts?per_page=20")"
+          artifact_id="$(jq -r --arg name "$ARTIFACT_NAME" '
+            [.artifacts[] | select(.name == $name and .expired == false)]
+            | sort_by(.created_at)
+            | last
+            | .id // empty
+          ' <<< "$artifact_json")"
+
+          if [ -z "$artifact_id" ]; then
+            echo "Successful run $run_id has no usable $ARTIFACT_NAME artifact; skipping."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          mkdir -p "$RUNNER_TEMP/morphe-release"
+          gh api "repos/${DEV_REPO}/actions/artifacts/${artifact_id}/zip" \
+            > "$RUNNER_TEMP/morphe-release/artifact.zip"
+          unzip -t "$RUNNER_TEMP/morphe-release/artifact.zip"
+          mkdir "$RUNNER_TEMP/morphe-release/extracted"
+          unzip -j "$RUNNER_TEMP/morphe-release/artifact.zip" '*.mpp' \
+            -d "$RUNNER_TEMP/morphe-release/extracted"
+
+          mapfile -t mpp_files < <(find "$RUNNER_TEMP/morphe-release/extracted" \
+            -maxdepth 1 -type f -name '*.mpp')
+          if [ "${#mpp_files[@]}" -ne 1 ]; then
+            echo "Expected exactly one MPP in verified artifact; found ${#mpp_files[@]}." >&2
+            exit 1
+          fi
+
+          unzip -t "${mpp_files[0]}"
+          cp "${mpp_files[0]}" "$RUNNER_TEMP/morphe-release/patches.mpp"
+
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "artifact_id=$artifact_id" >> "$GITHUB_OUTPUT"
+          echo "source_sha=$latest_sha" >> "$GITHUB_OUTPUT"
+          echo "mpp_path=$RUNNER_TEMP/morphe-release/patches.mpp" >> "$GITHUB_OUTPUT"
+
+      - name: Create a versioned test release and update Manager metadata
+        if: steps.download.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
+          SOURCE_RUN_ID: ${{ steps.download.outputs.run_id }}
+          SOURCE_ARTIFACT_ID: ${{ steps.download.outputs.artifact_id }}
+          SOURCE_SHA: ${{ steps.download.outputs.source_sha }}
+          MPP_PATH: ${{ steps.download.outputs.mpp_path }}
+        shell: bash
         run: |
           set -euo pipefail
-          gh release create "v${VERSION}" "patches-${VERSION}.mpp" \
-            --repo "dlgudtjq123-collab/morphe-youtube-patches-release" \
-            --title "Morphe YouTube Custom Patches v${VERSION}" \
-            --notes "Six custom patches for YouTube 21.35.448. Built and archive-verified by the private CI workflow. Device-side runtime verification is still pending."
+
+          PUBLIC_REPO="dlgudtjq123-collab/morphe-youtube-patches-release"
+
+          releases_json="$(gh api "repos/${PUBLIC_REPO}/releases?per_page=100")"
+          existing_tag="$(jq -r --arg run "$SOURCE_RUN_ID" '
+            [.[] | select(.body // "" | contains("Source run ID: " + $run))]
+            | first
+            | .tag_name // empty
+          ' <<< "$releases_json")"
+
+          if [ -n "$existing_tag" ]; then
+            echo "Source run $SOURCE_RUN_ID is already published as $existing_tag; nothing to do."
+            exit 0
+          fi
+
+          latest_tag="$(jq -r '
+            [.[] | .tag_name
+              | select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))]
+            | sort_by(. | ltrimstr("v") | split(".") | map(tonumber))
+            | last // "v0.1.0"
+          ' <<< "$releases_json")"
+
+          version="$(python3 - "$latest_tag" <<'PY'
+          import re
+          import sys
+          match = re.fullmatch(r"v(\\d+)\\.(\\d+)\\.(\\d+)", sys.argv[1])
+          if not match:
+              raise SystemExit(f"Unexpected latest release tag: {sys.argv[1]}")
+          major, minor, patch = map(int, match.groups())
+          print(f"{major}.{minor}.{patch + 1}")
+          PY
+          )"
+          tag="v${version}"
+          asset="patches-${version}.mpp"
+          cp "$MPP_PATH" "$RUNNER_TEMP/morphe-release/$asset"
+
+          notes="$(cat <<EOF
+          Automated test build for YouTube 21.35.448.
+
+          Source run ID: ${SOURCE_RUN_ID}
+          Source artifact ID: ${SOURCE_ARTIFACT_ID}
+          Source commit: ${SOURCE_SHA}
+
+          CI build, six-patch discovery, MPP archive integrity, and patch resource checks passed.
+          Device-side runtime behavior is still being tested. This release is marked as a pre-release and may be promoted to a stable release after device verification.
+          EOF
+          )"
+
+          gh release create "$tag" "$RUNNER_TEMP/morphe-release/$asset" \
+            --repo "$PUBLIC_REPO" \
+            --title "Morphe YouTube Custom Patches $tag (Test)" \
+            --notes "$notes" \
+            --prerelease
+
+          metadata_sha="$(gh api "repos/${PUBLIC_REPO}/contents/patches-bundle.json" --jq '.sha')"
+          download_url="https://github.com/${PUBLIC_REPO}/releases/download/${tag}/${asset}"
+          created_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          description="Automated test build for YouTube 21.35.448. Includes all six custom patches. Source commit ${SOURCE_SHA}; CI run ${SOURCE_RUN_ID}. Device-side runtime verification is pending."
+
+          python3 - "$created_at" "$description" "$download_url" "$version" \
+            > "$RUNNER_TEMP/morphe-release/patches-bundle.json" <<'PY'
+          import json
+          import sys
+          created_at, description, download_url, version = sys.argv[1:]
+          print(json.dumps({
+              "created_at": created_at,
+              "description": description,
+              "download_url": download_url,
+              "signature_download_url": "",
+              "version": version
+          }, ensure_ascii=False, indent=2))
+          PY
+
+          metadata_content="$(base64 -w0 "$RUNNER_TEMP/morphe-release/patches-bundle.json")"
+          gh api --method PUT "repos/${PUBLIC_REPO}/contents/patches-bundle.json" \
+            -f message="Publish automated Morphe MPP test build ${tag}" \
+            -f content="$metadata_content" \
+            -f sha="$metadata_sha" \
+            -f branch="main"
+
+          echo "Published $tag from successful source run $SOURCE_RUN_ID."
