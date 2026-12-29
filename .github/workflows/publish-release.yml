@@ -37,15 +37,14 @@ jobs:
             exit 1
           fi
 
-          latest_sha="$(gh api "repos/${DEV_REPO}/git/ref/heads/${DEV_BRANCH}" --jq '.object.sha')"
           runs_json="$(gh api "repos/${DEV_REPO}/actions/runs?branch=${DEV_BRANCH}&status=completed&per_page=50")"
-          run_id="$(jq -r --arg sha "$latest_sha" '
-            [.workflow_runs[]
-              | select(.head_sha == $sha and .conclusion == "success")]
-            | sort_by(.run_number)
-            | last
-            | .id // empty
+          successful_run="$(jq -c '
+            [.workflow_runs[] | select(.conclusion == "success")]
+            | sort_by(.created_at)
+            | last // empty
           ' <<< "$runs_json")"
+          run_id="$(jq -r '.id // empty' <<< "$successful_run")"
+          latest_sha="$(jq -r '.head_sha // empty' <<< "$successful_run")"
 
           if [ -z "$run_id" ]; then
             echo "No successful build exists yet for latest commit $latest_sha; skipping."
