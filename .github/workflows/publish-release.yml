@@ -1,4 +1,5 @@
 name: Publish successful Morphe MPP builds automatically
+# Re-run this publisher after the latest six-patch CI validation.
 
 on:
   push:
