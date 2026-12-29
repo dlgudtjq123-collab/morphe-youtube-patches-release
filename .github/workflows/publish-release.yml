@@ -184,3 +184,5 @@ jobs:
             -f branch="main"
 
           echo "Published $tag from successful source run $SOURCE_RUN_ID."
+
+# Trigger publisher for verified source run 52522285997.
