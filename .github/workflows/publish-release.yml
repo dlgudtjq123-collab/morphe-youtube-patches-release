@@ -1,0 +1,48 @@
+name: Publish Morphe MPP release
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_id:
+        description: "Artifact ID from the private build repository"
+        required: true
+        default: "18124535619"
+      version:
+        description: "Release version (without v)"
+        required: true
+        default: "0.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download verified MPP artifact from private build repository
+        env:
+          GH_TOKEN: ${{ secrets.SOURCE_REPO_TOKEN }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "Missing SOURCE_REPO_TOKEN repository secret." >&2
+            exit 1
+          fi
+          gh api "repos/dlgudtjq123-collab/morphe-custom-patches/actions/artifacts/${ARTIFACT_ID}/zip" > artifact.zip
+          unzip -t artifact.zip
+          mkdir extracted
+          unzip -j artifact.zip '*.mpp' -d extracted
+          test "$(find extracted -maxdepth 1 -type f -name '*.mpp' | wc -l)" -eq 1
+          cp extracted/*.mpp "patches-${{ inputs.version }}.mpp"
+          unzip -t "patches-${{ inputs.version }}.mpp"
+
+      - name: Create GitHub Release and upload MPP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          gh release create "v${VERSION}" "patches-${VERSION}.mpp" \
+            --title "Morphe YouTube Custom Patches v${VERSION}" \
+            --notes "Six custom patches for YouTube 21.35.448. Built and archive-verified by the private CI workflow. Device-side runtime verification is still pending."
