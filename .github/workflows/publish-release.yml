@@ -185,4 +185,4 @@ jobs:
 
           echo "Published $tag from successful source run $SOURCE_RUN_ID."
 
-# Trigger publisher for verified source run 52550309529 (commit 275e12386aa9f18e4620b21f7bb31ae5710aa1af).
+# Trigger publisher for verified source run 52577071956 (commit 0ba44bfe9ad7940c0335268fa230c5488c539f7b).
