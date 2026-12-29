@@ -48,5 +48,6 @@ jobs:
         run: |
           set -euo pipefail
           gh release create "v${VERSION}" "patches-${VERSION}.mpp" \
+            --repo "dlgudtjq123-collab/morphe-youtube-patches-release" \
             --title "Morphe YouTube Custom Patches v${VERSION}" \
             --notes "Six custom patches for YouTube 21.35.448. Built and archive-verified by the private CI workflow. Device-side runtime verification is still pending."
