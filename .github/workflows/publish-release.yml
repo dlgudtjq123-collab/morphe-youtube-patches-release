@@ -1,6 +1,6 @@
 name: Publish successful Morphe MPP builds automatically
 # Trigger latest runtime-fix test build after verified CI success.
-# Re-run this publisher after the latest six-patch CI validation.
+# Re-run this publisher after the latest Lottie setter fingerprint CI validation.
 
 on:
   push:
