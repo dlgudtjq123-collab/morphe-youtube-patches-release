@@ -136,7 +136,7 @@ jobs:
           version="$(python3 - "$latest_tag" <<'PY'
           import re
           import sys
-          match = re.fullmatch(r"v(\\d+)\\.(\\d+)\\.(\\d+)", sys.argv[1])
+          match = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", sys.argv[1])
           if not match:
               raise SystemExit(f"Unexpected latest release tag: {sys.argv[1]}")
           major, minor, patch = map(int, match.groups())
