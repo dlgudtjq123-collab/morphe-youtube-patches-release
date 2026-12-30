@@ -195,3 +195,4 @@ jobs:
 
 # Trigger publisher for verified runtime-register fix commit 07fa76317912865e596783f038066ce5a8953d60.
 # Publish the latest verified Korean-localization build (source run 52740740571).
+# Publish the latest verified channel-Shorts membership filter build (source run 52742565602).
