@@ -1,6 +1,6 @@
 # Morphe YouTube Custom Patches
 
-A standalone Morphe patch source for YouTube **21.35.448**, with nine distinct custom patches.
+A standalone Morphe patch source for YouTube **21.35.448**, with ten distinct custom patches.
 
 ## Included patches
 
@@ -13,6 +13,7 @@ A standalone Morphe patch source for YouTube **21.35.448**, with nine distinct c
 7. **Pause on Audio Interrupt** — pauses playback instead of lowering YouTube's volume when another app plays a sound.
 8. **Hide Members-Only Shorts** — hides members-only Shorts only from a channel's Shorts tab; Home feed and general Shorts lists are unaffected.
 9. **Show Upload Dates** — replaces relative upload-age labels on feed and compact video cards with the video's public publication date. Requires Morphe's native **Feed view count** patch to supply shared video-ID tracking; its own view-count display setting can remain disabled. The custom switch is under **Advanced**. Keep Morphe's native **Hide upload time** setting disabled, or YouTube removes the relative-age text before this patch can replace it.
+10. **Hide Shortcuts** — independently removes selected Explore, Subscriptions, Search, and Shorts shortcuts from the YouTube app icon's Android long-press menu. Shorts is selected by default. Explore is skipped when the installed YouTube resources do not contain that shortcut.
 
 ## Compatibility
 
@@ -31,7 +32,7 @@ The repository metadata is `patches-bundle.json`.
 
 ## Build and release process
 
-Successful builds from the private development source are checked for patch discovery, archive integrity, DEX payload, and English patch descriptions. A successful nine-patch build is published as a versioned GitHub pre-release, and `patches-bundle.json` is updated to point Morphe Manager to the newest build.
+Successful builds from the private development source are checked for patch discovery, archive integrity, DEX payload, and English patch descriptions. A successful ten-patch build is published as a versioned GitHub pre-release, and `patches-bundle.json` is updated to point Morphe Manager to the newest build.
 
 No manual MPP download or source URL change is needed for each test build.
 
@@ -39,7 +40,11 @@ When a pre-release passes device testing, that same version can be promoted to a
 
 ## Verification status
 
-The latest nine-patch development build has passed GitHub Actions compilation, nine-patch discovery, MPP archive-integrity, DEX payload, and English-description checks. Actual behavior on a device has not yet been confirmed. The four previously reported runtime failures remain under active device verification, and Show Upload Dates requires the native Feed view count patch for video-ID tracking. The four previously reported runtime failures (Scroll Comments to Top, Timestamp Quality Menu, Auto-Expand Video Description, and Pause on Audio Interrupt) remain unverified after the current code changes. They must not be treated as working until device testing confirms them. Build success is not proof of runtime functionality.
+The latest successful development build has passed GitHub Actions compilation, patch discovery, MPP archive-integrity, DEX payload, and source-level verification checks. Actual behavior on a device has not yet been confirmed. The four previously reported runtime failures (Scroll Comments to Top, Timestamp Quality Menu, Auto-Expand Video Description, and Pause on Audio Interrupt) remain unverified after the current code changes. Show Upload Dates requires Morphe's native Feed view count patch for video-ID tracking. Hide Shortcuts exposes four independent patch options. None of these runtime behaviors should be treated as verified until device testing confirms them. Build success is not proof of runtime functionality.
+
+## Hide Shortcuts options
+
+The patch exposes separate Explore, Subscriptions, Search, and Shorts booleans in Morphe Manager's patch options. Only the selected Android launcher shortcuts are removed; the patch does not alter in-app navigation buttons. The default selection hides Shorts only.
 
 ## Development
 
