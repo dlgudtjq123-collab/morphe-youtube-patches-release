@@ -39,24 +39,25 @@ jobs:
             exit 1
           fi
 
-          runs_json="$(gh api "repos/${DEV_REPO}/actions/runs?branch=${DEV_BRANCH}&status=completed&per_page=50")"
-          successful_run="$(jq -c '
-            [.workflow_runs[] | select(.conclusion == "success")]
+          runs_json="$(gh api "repos/${DEV_REPO}/actions/runs?branch=${DEV_BRANCH}&per_page=50")"
+          latest_run="$(jq -c '
+            [.workflow_runs[]]
             | sort_by(.created_at)
             | last // empty
           ' <<< "$runs_json")"
-          run_id="$(jq -r '.id // empty' <<< "$successful_run")"
-          latest_sha="$(jq -r '.head_sha // empty' <<< "$successful_run")"
-          branch_sha="$(gh api "repos/${DEV_REPO}/branches/${DEV_BRANCH}" --jq '.commit.sha')"
+          run_id="$(jq -r '.id // empty' <<< "$latest_run")"
+          latest_sha="$(jq -r '.head_sha // empty' <<< "$latest_run")"
+          run_status="$(jq -r '.status // empty' <<< "$latest_run")"
+          run_conclusion="$(jq -r '.conclusion // empty' <<< "$latest_run")"
 
           if [ -z "$run_id" ]; then
-            echo "No successful build exists for development branch head $branch_sha; skipping."
+            echo "No build exists for development branch; skipping."
             echo "publish=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
-          if [ "$latest_sha" != "$branch_sha" ]; then
-            echo "Latest successful artifact is stale (run SHA $latest_sha, branch head $branch_sha); skipping publication."
+          if [ "$run_status" != "completed" ] || [ "$run_conclusion" != "success" ]; then
+            echo "Latest branch run $run_id is $run_status/$run_conclusion; refusing to publish an older artifact."
             echo "publish=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
