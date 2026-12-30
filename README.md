@@ -12,7 +12,7 @@ A standalone Morphe patch source for YouTube **21.35.448**, with nine distinct c
 6. **Shorts Search Filter Fix** — keeps Shorts hidden in general search results while allowing them when the explicit Type → Shorts filter is selected.
 7. **Pause on Audio Interrupt** — pauses playback instead of lowering YouTube's volume when another app plays a sound.
 8. **Hide Members-Only Shorts** — hides members-only Shorts only from a channel's Shorts tab; Home feed and general Shorts lists are unaffected.
-9. **Show Upload Dates** — replaces relative upload-age labels on feed and compact video cards with the video's public publication date. Requires Morphe's native **Feed view count** patch to supply shared video-ID tracking; its own view-count display setting can remain disabled.
+9. **Show Upload Dates** — replaces relative upload-age labels on feed and compact video cards with the video's public publication date. Requires Morphe's native **Feed view count** patch to supply shared video-ID tracking; its own view-count display setting can remain disabled. The custom switch is under **Advanced**. Keep Morphe's native **Hide upload time** setting disabled, or YouTube removes the relative-age text before this patch can replace it.
 
 ## Compatibility
 
