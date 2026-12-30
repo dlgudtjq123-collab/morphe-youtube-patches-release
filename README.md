@@ -1,6 +1,6 @@
 # Morphe YouTube Custom Patches
 
-A standalone Morphe patch source for YouTube **21.35.448**, with ten distinct custom patches.
+A standalone Morphe patch source for YouTube **21.35.448**, with twelve distinct custom patches.
 
 ## Included patches
 
@@ -14,6 +14,8 @@ A standalone Morphe patch source for YouTube **21.35.448**, with ten distinct cu
 8. **Hide Members-Only Shorts** — hides members-only Shorts only from a channel's Shorts tab; Home feed and general Shorts lists are unaffected.
 9. **Show Upload Dates** — replaces relative upload-age labels on feed and compact video cards with the video's public publication date. Requires Morphe's native **Feed view count** patch to supply shared video-ID tracking; its own view-count display setting can remain disabled. The custom switch is under **Advanced**. Keep Morphe's native **Hide upload time** setting disabled, or YouTube removes the relative-age text before this patch can replace it.
 10. **Hide Shortcuts** — independently removes selected Explore, Subscriptions, Search, and Shorts shortcuts from the YouTube app icon's Android long-press menu. Shorts is selected by default. Explore is skipped when the installed YouTube resources do not contain that shortcut.
+11. **Disable Auto Chapters** — removes YouTube-generated automatic chapters while preserving uploader-added chapters.
+12. **Visual Preferences Icons** — adds icons to YouTube, Morphe, and ReVanced preference entries, with seven selectable RVX settings-menu icon styles and an option to apply icons to all settings menus. Adapted from Anddea's original GPL-3.0 implementation; original author: anddea.
 
 ## Compatibility
 
@@ -32,7 +34,7 @@ The repository metadata is `patches-bundle.json`.
 
 ## Build and release process
 
-Successful builds from the private development source are checked for patch discovery, archive integrity, DEX payload, and English patch descriptions. A successful ten-patch build is published as a versioned GitHub pre-release, and `patches-bundle.json` is updated to point Morphe Manager to the newest build.
+Successful builds from the private development source are checked for twelve-patch discovery, archive integrity, DEX payload, English and Korean setting checks, and required icon resources. A successful twelve-patch build is published as a versioned GitHub pre-release, and `patches-bundle.json` is updated to point Morphe Manager to the newest build.
 
 No manual MPP download or source URL change is needed for each test build.
 
@@ -40,7 +42,7 @@ When a pre-release passes device testing, that same version can be promoted to a
 
 ## Verification status
 
-The latest successful development build has passed GitHub Actions compilation, patch discovery, MPP archive-integrity, DEX payload, and source-level verification checks. Actual behavior on a device has not yet been confirmed. The four previously reported runtime failures (Scroll Comments to Top, Timestamp Quality Menu, Auto-Expand Video Description, and Pause on Audio Interrupt) remain unverified after the current code changes. Show Upload Dates requires Morphe's native Feed view count patch for video-ID tracking. Hide Shortcuts exposes four independent patch options. None of these runtime behaviors should be treated as verified until device testing confirms them. Build success is not proof of runtime functionality.
+A source build and the MPP packaging checks must complete successfully before a release is published. Actual behavior on a device is a separate verification step. The four previously reported runtime failures (Scroll Comments to Top, Timestamp Quality Menu, Auto-Expand Video Description, and Pause on Audio Interrupt) remain unverified until device testing confirms them. Show Upload Dates requires Morphe's native Feed view count patch for video-ID tracking. Hide Shortcuts exposes four independent patch options. Visual Preferences Icons changes settings drawable resources and XML; confirm that YouTube and Morphe settings screens open normally after applying it. Build success is not proof of runtime functionality.
 
 ## Hide Shortcuts options
 
