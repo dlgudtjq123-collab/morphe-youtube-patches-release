@@ -1,6 +1,6 @@
 # Morphe YouTube Custom Patches
 
-A standalone Morphe patch source for YouTube **21.35.448**.
+A standalone Morphe patch source for YouTube **21.35.448**, with nine distinct custom patches.
 
 ## Included patches
 
@@ -12,12 +12,13 @@ A standalone Morphe patch source for YouTube **21.35.448**.
 6. **Shorts Search Filter Fix** — keeps Shorts hidden in general search results while allowing them when the explicit Type → Shorts filter is selected.
 7. **Pause on Audio Interrupt** — pauses playback instead of lowering YouTube's volume when another app plays a sound.
 8. **Hide Members-Only Shorts** — hides members-only Shorts only from a channel's Shorts tab; Home feed and general Shorts lists are unaffected.
+9. **Show Upload Dates** — replaces relative upload-age labels on feed and compact video cards with the video's public publication date. Requires Morphe's native **Feed view count** patch to supply shared video-ID tracking; its own view-count display setting can remain disabled.
 
 ## Compatibility
 
 - YouTube: `21.35.448`
 - Package: `com.google.android.youtube`
-- Morphe Patches base: `2.9.0-dev.4`
+- Morphe Patches base: `2.9.0-dev.7`
 - Bundle version: managed automatically through `patches-bundle.json` and the latest successful test build.
 
 ## Installation
@@ -30,7 +31,7 @@ The repository metadata is `patches-bundle.json`.
 
 ## Build and release process
 
-Successful builds from the private development source are checked for patch discovery, archive integrity, DEX payload, and English patch descriptions. A successful eight-patch build is published as a versioned GitHub pre-release, and `patches-bundle.json` is updated to point Morphe Manager to the newest build.
+Successful builds from the private development source are checked for patch discovery, archive integrity, DEX payload, and English patch descriptions. A successful nine-patch build is published as a versioned GitHub pre-release, and `patches-bundle.json` is updated to point Morphe Manager to the newest build.
 
 No manual MPP download or source URL change is needed for each test build.
 
@@ -38,7 +39,7 @@ When a pre-release passes device testing, that same version can be promoted to a
 
 ## Verification status
 
-The eight-patch development build v0.1.10 has passed GitHub Actions compilation, eight-patch discovery, MPP archive-integrity, DEX payload, and English-description checks. Actual behavior on a device has not yet been confirmed. In particular, Auto-Expand Video Description is a known non-working item pending repair and must not be treated as verified. Build success is not proof of runtime functionality.
+The nine-patch development build v0.1.10 has passed GitHub Actions compilation, eight-patch discovery, MPP archive-integrity, DEX payload, and English-description checks. Actual behavior on a device has not yet been confirmed. The four previously reported runtime failures remain under active device verification, and Show Upload Dates requires the native Feed view count patch for video-ID tracking. In particular, Auto-Expand Video Description is a known non-working item pending repair and must not be treated as verified. Build success is not proof of runtime functionality.
 
 ## Development
 
