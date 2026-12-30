@@ -194,3 +194,4 @@ jobs:
           echo "Published $tag from successful source run $SOURCE_RUN_ID."
 
 # Trigger publisher for verified runtime-register fix commit 07fa76317912865e596783f038066ce5a8953d60.
+# Publish the latest verified Korean-localization build (source run 52740740571).
