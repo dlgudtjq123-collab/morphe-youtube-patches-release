@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-30T11:35:09Z",
-  "description": "Automated test build for YouTube 21.35.448. Includes all eight custom patches. Source commit a94889bf615f42ebf879038b5c1fc2ddc1b7563b; CI run 52740740571. Device-side runtime verification is pending.",
-  "download_url": "https://github.com/dlgudtjq123-collab/morphe-youtube-patches-release/releases/download/v0.1.12/patches-0.1.12.mpp",
+  "created_at": "2026-12-30T11:44:23Z",
+  "description": "Automated test build for YouTube 21.35.448. Includes all eight custom patches. Source commit 585aa9e1dcd3ca27db59fdc9e29cdb132a4fc3c7; CI run 52742565602. Device-side runtime verification is pending.",
+  "download_url": "https://github.com/dlgudtjq123-collab/morphe-youtube-patches-release/releases/download/v0.1.13/patches-0.1.13.mpp",
   "signature_download_url": "",
-  "version": "0.1.12"
+  "version": "0.1.13"
 }
