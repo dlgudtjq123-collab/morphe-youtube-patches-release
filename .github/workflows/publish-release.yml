@@ -32,7 +32,7 @@ jobs:
 
           DEV_REPO="dlgudtjq123-collab/morphe-custom-patches"
           DEV_BRANCH="fix-six-runtime-verification"
-          ARTIFACT_NAME="morphe-youtube-seven-patches"
+          ARTIFACT_NAME="morphe-youtube-eight-patches"
 
           if [ -z "${GH_TOKEN:-}" ]; then
             echo "Missing SOURCE_REPO_TOKEN repository secret." >&2
@@ -146,7 +146,7 @@ jobs:
           Source artifact ID: ${SOURCE_ARTIFACT_ID}
           Source commit: ${SOURCE_SHA}
 
-          CI build, seven-patch discovery, MPP archive integrity, and patch resource checks passed.
+          CI build, eight-patch discovery, MPP archive integrity, and patch resource checks passed.
           Device-side runtime behavior is still being tested. This release is marked as a pre-release and may be promoted to a stable release after device verification.
           EOF
           )"
@@ -160,7 +160,7 @@ jobs:
           metadata_sha="$(gh api "repos/${PUBLIC_REPO}/contents/patches-bundle.json" --jq '.sha')"
           download_url="https://github.com/${PUBLIC_REPO}/releases/download/${tag}/${asset}"
           created_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          description="Automated test build for YouTube 21.35.448. Includes all seven custom patches. Source commit ${SOURCE_SHA}; CI run ${SOURCE_RUN_ID}. Device-side runtime verification is pending."
+          description="Automated test build for YouTube 21.35.448. Includes all eight custom patches. Source commit ${SOURCE_SHA}; CI run ${SOURCE_RUN_ID}. Device-side runtime verification is pending."
 
           python3 - "$created_at" "$description" "$download_url" "$version" \
             > "$RUNNER_TEMP/morphe-release/patches-bundle.json" <<'PY'
@@ -185,4 +185,4 @@ jobs:
 
           echo "Published $tag from successful source run $SOURCE_RUN_ID."
 
-# Trigger publisher after seven-patch CI success on 2026-12-30; publisher selects the newest successful build.
+# Trigger publisher after eight-patch CI success on 2026-12-30; publisher selects the newest successful build.
