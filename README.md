@@ -11,7 +11,7 @@ A standalone Morphe patch source for YouTube **21.35.448**.
 5. **Timestamp Quality Menu** — tapping the player timestamp opens the video quality menu; double-tapping retains the elapsed/remaining-time toggle.
 6. **Shorts Search Filter Fix** — keeps Shorts hidden in general search results while allowing them when the explicit Type → Shorts filter is selected.
 7. **Pause on Audio Interrupt** — pauses playback instead of lowering YouTube's volume when another app plays a sound.
-8. **Hide Members-Only Shorts** — hides members-only Shorts from Shorts video lists.
+8. **Hide Members-Only Shorts** — hides members-only Shorts only from a channel's Shorts tab; Home feed and general Shorts lists are unaffected.
 
 ## Compatibility
 
