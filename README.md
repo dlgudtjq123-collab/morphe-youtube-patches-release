@@ -39,7 +39,7 @@ When a pre-release passes device testing, that same version can be promoted to a
 
 ## Verification status
 
-The nine-patch development build v0.1.10 has passed GitHub Actions compilation, eight-patch discovery, MPP archive-integrity, DEX payload, and English-description checks. Actual behavior on a device has not yet been confirmed. The four previously reported runtime failures remain under active device verification, and Show Upload Dates requires the native Feed view count patch for video-ID tracking. In particular, Auto-Expand Video Description is a known non-working item pending repair and must not be treated as verified. Build success is not proof of runtime functionality.
+The latest nine-patch development build has passed GitHub Actions compilation, nine-patch discovery, MPP archive-integrity, DEX payload, and English-description checks. Actual behavior on a device has not yet been confirmed. The four previously reported runtime failures remain under active device verification, and Show Upload Dates requires the native Feed view count patch for video-ID tracking. The four previously reported runtime failures (Scroll Comments to Top, Timestamp Quality Menu, Auto-Expand Video Description, and Pause on Audio Interrupt) remain unverified after the current code changes. They must not be treated as working until device testing confirms them. Build success is not proof of runtime functionality.
 
 ## Development
 
