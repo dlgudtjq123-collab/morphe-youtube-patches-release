@@ -1,5 +1,5 @@
 name: Publish successful Morphe MPP builds automatically
-# Publish the eleven-patch test build from fix-six-runtime-verification after successful source CI verification.
+# Publish the latest eleven-patch test build only after its matching source CI verification succeeds.
 
 on:
   push:
