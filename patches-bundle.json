@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-30T16:32:07Z",
-  "description": "Automated test build for YouTube 21.35.448. Includes all twelve distinct custom patches, including Visual Preferences Icons, including Show Upload Dates and configurable Hide Shortcuts. Source commit 04ddf5176ec278ae13e9a4c1940a2e2aa1a37006; CI run 52791956047. Device-side runtime verification is pending.",
-  "download_url": "https://github.com/dlgudtjq123-collab/morphe-youtube-patches-release/releases/download/v0.1.15/patches-0.1.15.mpp",
+  "created_at": "2026-12-31T08:25:32Z",
+  "description": "Automated test build for YouTube 21.35.448. Includes all twelve distinct custom patches, including Visual Preferences Icons, including Show Upload Dates and configurable Hide Shortcuts. Source commit bafd472d16912c368553d0e7b7fd6a5a8a92c369; CI run 52930017615. Device-side runtime verification is pending.",
+  "download_url": "https://github.com/dlgudtjq123-collab/morphe-youtube-patches-release/releases/download/v0.1.16/patches-0.1.16.mpp",
   "signature_download_url": "",
-  "version": "0.1.15"
+  "version": "0.1.16"
 }
