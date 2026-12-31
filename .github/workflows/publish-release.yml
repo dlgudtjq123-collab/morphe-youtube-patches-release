@@ -1,5 +1,5 @@
 name: Publish successful Morphe MPP builds automatically
-# Publish the latest verified eleven-patch Morphe Manager bundle when source CI succeeds.
+# Publish the verified eleven-patch Morphe Manager bundle at v0.1.20 after source CI succeeds.
 
 on:
   push:
