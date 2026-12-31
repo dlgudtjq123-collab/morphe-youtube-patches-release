@@ -192,4 +192,4 @@ jobs:
 
           echo "Published $tag from successful source run $SOURCE_RUN_ID."
 
-# Trigger publisher for verified twelve-patch MPP build: source run 52930017615, commit bafd472d16912c368553d0e7b7fd6a5a8a92c369.
+# Trigger publisher for corrected twelve-patch MPP build: source run 52932899082, commit 056330fe2168d381e69e6bfde299cd606a67b744.
