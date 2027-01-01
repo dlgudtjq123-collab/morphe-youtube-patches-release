@@ -144,7 +144,7 @@ jobs:
             echo "Release tag $tag already exists but is not linked to source run $SOURCE_RUN_ID; refusing to overwrite."
             exit 1
           fi
-          cp "$MPP_PATH" "$RUNNER_TEMP/morphe-release/$asset"
+          test -s "$MPP_PATH"
 
           notes="$(cat <<EOF
           Automated test build for YouTube 21.35.448.
