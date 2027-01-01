@@ -1,5 +1,6 @@
 name: Publish successful Morphe MPP builds automatically
 # Publish the exact version embedded in the latest successful ten-patch MPP artifact.
+# Re-run publisher after a verified custom-patch build.
 
 on:
   push:
