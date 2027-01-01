@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-01T10:18:51Z",
-  "description": "Automated test build for YouTube 21.35.448. Includes eleven distinct custom patches, including Visual Preferences Icons, Show Upload Dates, and configurable Hide Shortcuts. Disable Auto Chapters is intentionally excluded because it overlaps the native Morphe patch set. Source commit 34a8eb5efecf537d5e43226807cfaac584c605e0; CI run 53123454876. Device-side runtime verification is pending.",
-  "download_url": "https://github.com/dlgudtjq123-collab/morphe-youtube-patches-release/releases/download/v0.1.22/patches-0.1.22.mpp",
+  "created_at": "2027-01-01T11:08:23Z",
+  "description": "Automated test build for YouTube 21.35.448. Includes ten distinct custom patches, including Visual Preferences Icons and Show Upload Dates. Launcher Search and Subscriptions shortcuts use Morphe's native Navigation bar options. Disable Auto Chapters is intentionally excluded because it overlaps the native Morphe patch set. Source commit f51378b1f760d3081d3151da932c4caab003f356; CI run 53127805870. Device-side runtime verification is pending.",
+  "download_url": "https://github.com/dlgudtjq123-collab/morphe-youtube-patches-release/releases/download/v0.1.23/patches-0.1.23.mpp",
   "signature_download_url": "",
-  "version": "0.1.22"
+  "version": "0.1.23"
 }
