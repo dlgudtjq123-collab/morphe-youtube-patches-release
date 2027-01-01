@@ -1,5 +1,5 @@
 name: Publish successful Morphe MPP builds automatically
-# Publish the verified eleven-patch Morphe Manager bundle at v0.1.20 after source CI succeeds.
+# Publish the exact version embedded in the latest successful eleven-patch MPP artifact.
 
 on:
   push:
@@ -91,13 +91,20 @@ jobs:
           fi
 
           unzip -t "${mpp_files[0]}"
-          cp "${mpp_files[0]}" "$RUNNER_TEMP/morphe-release/patches.mpp"
+          mpp_filename="$(basename "${mpp_files[0]}")"
+          if [[ ! "$mpp_filename" =~ ^patches-([0-9]+\\.[0-9]+\\.[0-9]+)\\.mpp$ ]]; then
+            echo "Unexpected MPP filename/version: $mpp_filename" >&2
+            exit 1
+          fi
+          version="${BASH_REMATCH[1]}"
+          cp "${mpp_files[0]}" "$RUNNER_TEMP/morphe-release/$mpp_filename"
 
           echo "publish=true" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
           echo "artifact_id=$artifact_id" >> "$GITHUB_OUTPUT"
           echo "source_sha=$latest_sha" >> "$GITHUB_OUTPUT"
-          echo "mpp_path=$RUNNER_TEMP/morphe-release/patches.mpp" >> "$GITHUB_OUTPUT"
+          echo "mpp_path=$RUNNER_TEMP/morphe-release/$mpp_filename" >> "$GITHUB_OUTPUT"
 
       - name: Create a versioned test release and update Manager metadata
         if: steps.download.outputs.publish == 'true'
@@ -106,6 +113,7 @@ jobs:
           SOURCE_RUN_ID: ${{ steps.download.outputs.run_id }}
           SOURCE_ARTIFACT_ID: ${{ steps.download.outputs.artifact_id }}
           SOURCE_SHA: ${{ steps.download.outputs.source_sha }}
+          MPP_VERSION: ${{ steps.download.outputs.version }}
           MPP_PATH: ${{ steps.download.outputs.mpp_path }}
         shell: bash
         run: |
@@ -125,25 +133,17 @@ jobs:
             exit 0
           fi
 
-          latest_tag="$(jq -r '
-            [.[] | .tag_name
-              | select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))]
-            | sort_by(. | ltrimstr("v") | split(".") | map(tonumber))
-            | last // "v0.1.0"
-          ' <<< "$releases_json")"
-
-          version="$(python3 - "$latest_tag" <<'PY'
-          import re
-          import sys
-          match = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", sys.argv[1])
-          if not match:
-              raise SystemExit(f"Unexpected latest release tag: {sys.argv[1]}")
-          major, minor, patch = map(int, match.groups())
-          print(f"{major}.{minor}.{patch + 1}")
-          PY
-          )"
+          version="$MPP_VERSION"
           tag="v${version}"
           asset="patches-${version}.mpp"
+          if [ "$(basename "$MPP_PATH")" != "$asset" ]; then
+            echo "MPP filename does not match embedded bundle version $version." >&2
+            exit 1
+          fi
+          if gh release view "$tag" --repo "$PUBLIC_REPO" >/dev/null 2>&1; then
+            echo "Release tag $tag already exists but is not linked to source run $SOURCE_RUN_ID; refusing to overwrite."
+            exit 1
+          fi
           cp "$MPP_PATH" "$RUNNER_TEMP/morphe-release/$asset"
 
           notes="$(cat <<EOF
@@ -153,7 +153,7 @@ jobs:
           Source artifact ID: ${SOURCE_ARTIFACT_ID}
           Source commit: ${SOURCE_SHA}
 
-          CI build, eleven-patch discovery, Hide Shortcuts option defaults, MPP archive integrity, Korean and English setting checks, and patch resource checks passed.
+          CI build, eleven-patch discovery, standalone MPP archive integrity, Korean and English setting checks, and required patch resource checks passed.
           Device-side runtime behavior is still being tested. This release is marked as a pre-release and may be promoted to a stable release after device verification.
           EOF
           )"
@@ -167,7 +167,7 @@ jobs:
           metadata_sha="$(gh api "repos/${PUBLIC_REPO}/contents/patches-bundle.json" --jq '.sha')"
           download_url="https://github.com/${PUBLIC_REPO}/releases/download/${tag}/${asset}"
           created_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          description="Automated test build for YouTube 21.35.448. Includes all eleven distinct custom patches, including Visual Preferences Icons, including Show Upload Dates and configurable Hide Shortcuts; duplicate Disable Auto Chapters removed. Source commit ${SOURCE_SHA}; CI run ${SOURCE_RUN_ID}. Device-side runtime verification is pending."
+          description="Automated test build for YouTube 21.35.448. Includes eleven distinct custom patches, including Visual Preferences Icons, Show Upload Dates, and configurable Hide Shortcuts. Disable Auto Chapters is intentionally excluded because it overlaps the native Morphe patch set. Source commit ${SOURCE_SHA}; CI run ${SOURCE_RUN_ID}. Device-side runtime verification is pending."
 
           python3 - "$created_at" "$description" "$download_url" "$version" \
             > "$RUNNER_TEMP/morphe-release/patches-bundle.json" <<'PY'
