@@ -92,7 +92,7 @@ jobs:
 
           unzip -t "${mpp_files[0]}"
           mpp_filename="$(basename "${mpp_files[0]}")"
-          if [[ ! "$mpp_filename" =~ ^patches-([0-9]+\\.[0-9]+\\.[0-9]+)\\.mpp$ ]]; then
+          if [[ ! "$mpp_filename" =~ ^patches-([0-9]+\.[0-9]+\.[0-9]+)\.mpp$ ]]; then
             echo "Unexpected MPP filename/version: $mpp_filename" >&2
             exit 1
           fi
