@@ -193,4 +193,4 @@ jobs:
           echo "Published $tag from successful source run $SOURCE_RUN_ID."
 
 # The publisher consumes only the latest successful ten-patch source artifact.
-# Recheck after the verified v0.1.23 source build became available.
+# Recheck after the verified v0.1.24 source build (Morphe Patches 2.9.0-dev.8) became available.
