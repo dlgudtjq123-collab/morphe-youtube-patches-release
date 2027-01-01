@@ -202,3 +202,5 @@ jobs:
 
 # The publisher consumes only the latest successful ten-patch source artifact.
 # Recheck the publisher after the verified v0.1.25 MPP build.
+
+# Trigger publisher after verified source build v0.1.26.
