@@ -175,7 +175,7 @@ jobs:
           metadata_sha="$(gh api "repos/${PUBLIC_REPO}/contents/patches-bundle.json" --jq '.sha')"
           download_url="https://github.com/${PUBLIC_REPO}/releases/download/${tag}/${asset}"
           created_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          description="Automated test build for YouTube 21.35.448. Includes ten distinct custom patches, including Visual Preferences Icons and Show Upload Dates. Launcher Search and Subscriptions shortcuts use Morphe's native Navigation bar options. Disable Auto Chapters is intentionally excluded because it overlaps the native Morphe patch set. Source commit ${SOURCE_SHA}; CI run ${SOURCE_RUN_ID}. Device-side runtime verification is pending."
+          description="Automated test build for YouTube 21.35.448 with ten distinct custom patches. Show Upload Dates requires Morphe's Translate posts patch and native Hide upload time disabled. Turn Morphe Ignore audio focus off when using Pause on Audio Interrupt. Uses native Navigation bar options for Search and Subscriptions shortcuts. Intentionally excludes Custom DPI, Dual Captions, Disable Auto Chapters, and duplicate Hide Shortcuts. Source commit ${SOURCE_SHA}; CI run ${SOURCE_RUN_ID}. Device-side runtime verification is pending."
 
           python3 - "$created_at" "$description" "$download_url" "$version" \
             > "$RUNNER_TEMP/morphe-release/patches-bundle.json" <<'PY'
