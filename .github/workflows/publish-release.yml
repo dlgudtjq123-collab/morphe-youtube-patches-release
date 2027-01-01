@@ -144,6 +144,14 @@ jobs:
             echo "Release tag $tag already exists but is not linked to source run $SOURCE_RUN_ID; refusing to overwrite."
             exit 1
           fi
+
+          # A failed GitHub release creation can leave the lightweight tag behind
+          # without a Release object or uploaded MPP. Remove only that orphan tag
+          # so the verified artifact can be published on the retry.
+          if gh api "repos/${PUBLIC_REPO}/git/ref/tags/${tag}" >/dev/null 2>&1; then
+            echo "Removing orphan tag $tag because no matching Release object exists."
+            gh api --method DELETE "repos/${PUBLIC_REPO}/git/refs/tags/${tag}"
+          fi
           test -s "$MPP_PATH"
 
           notes="$(cat <<EOF
