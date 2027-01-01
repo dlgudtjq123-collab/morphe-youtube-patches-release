@@ -20,14 +20,13 @@ A standalone Morphe `.mpp` source for YouTube **21.35.448**, containing ten dist
 - **Show Upload Dates** requires Morphe's native **Translate posts** patch. Keep Morphe's native **Hide upload time** setting disabled; otherwise YouTube removes the relative-age text before this patch can replace it.
 - **Hide Members-Only Shorts** and **Shorts Search Filter Fix** require Morphe's native **Hide Shorts components** patch.
 - **Pause on Audio Interrupt** has behavior opposite to Morphe's native **Ignore audio focus** option. Turn **Ignore audio focus** off when using the custom pause option; do not enable both.
-- Hide Search and Hide Subscriptions launcher shortcuts are available through Morphe's native **Navigation bar** patch. The duplicate custom Hide Shortcuts patch was removed to avoid editing the same `main_shortcuts.xml` entries twice.
+- Morphe's native **Navigation bar** patch provides Search and Subscriptions launcher-shortcut controls. This MPP does not define a custom shortcut-removal patch.
 
 ## Intentionally excluded
 
 - **Custom DPI** — excluded because it previously caused the Morphe settings screen to lose its dark appearance.
 - **Dual Captions** — not duplicated because the needed capability is already available in Morphe.
 - **Disable Auto Chapters** — overlaps the native Morphe patch set.
-- **Hide Shortcuts** — replaced by Morphe's native Navigation bar options to avoid XML patch conflicts.
 
 Other functions already present in Morphe, such as its flyout-menu, accessibility-dialog, feed-flyout, channel-search, video-card, Shorts-history, transcript-copy, reverse-playlist, and volume-normalization options, are not re-added.
 

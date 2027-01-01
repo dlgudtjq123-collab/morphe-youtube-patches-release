@@ -175,7 +175,7 @@ jobs:
           metadata_sha="$(gh api "repos/${PUBLIC_REPO}/contents/patches-bundle.json" --jq '.sha')"
           download_url="https://github.com/${PUBLIC_REPO}/releases/download/${tag}/${asset}"
           created_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          description="Automated test build for YouTube 21.35.448 with ten distinct custom patches. Show Upload Dates requires Morphe's Translate posts patch and native Hide upload time disabled. Turn Morphe Ignore audio focus off when using Pause on Audio Interrupt. Uses native Navigation bar options for Search and Subscriptions shortcuts. Intentionally excludes Custom DPI, Dual Captions, Disable Auto Chapters, and duplicate Hide Shortcuts. Source commit ${SOURCE_SHA}; CI run ${SOURCE_RUN_ID}. Device-side runtime verification is pending."
+          description="Automated test build for YouTube 21.35.448 with ten distinct custom patches. Show Upload Dates requires Morphe's Translate posts patch and native Hide upload time disabled. Turn Morphe Ignore audio focus off when using Pause on Audio Interrupt. Uses Morphe's native Navigation bar options for Search and Subscriptions shortcut controls. Intentionally excludes Custom DPI, Dual Captions, and Disable Auto Chapters. Source commit ${SOURCE_SHA}; CI run ${SOURCE_RUN_ID}. Device-side runtime verification is pending."
 
           python3 - "$created_at" "$description" "$download_url" "$version" \
             > "$RUNNER_TEMP/morphe-release/patches-bundle.json" <<'PY'
@@ -201,4 +201,4 @@ jobs:
           echo "Published $tag from successful source run $SOURCE_RUN_ID."
 
 # The publisher consumes only the latest successful ten-patch source artifact.
-# Recheck after the verified v0.1.24 source build (Morphe Patches 2.9.0-dev.8) became available.
+# Recheck after the next verified source build becomes available.
