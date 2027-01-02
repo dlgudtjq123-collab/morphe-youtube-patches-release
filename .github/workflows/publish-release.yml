@@ -31,7 +31,7 @@ jobs:
           set -euo pipefail
 
           DEV_REPO="dlgudtjq123-collab/morphe-custom-patches"
-          DEV_BRANCH="fix-six-runtime-verification"
+          DEV_BRANCH="fix-runtime-failures-dev9-compat"
           ARTIFACT_NAME="morphe-youtube-ten-patches"
 
           if [ -z "${GH_TOKEN:-}" ]; then
