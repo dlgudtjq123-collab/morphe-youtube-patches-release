@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-02T15:00:49Z",
-  "description": "Automated test build for YouTube 21.35.448 with ten distinct custom patches. Show Upload Dates requires Morphe's Translate posts patch and native Hide upload time disabled. Turn Morphe Ignore audio focus off when using Pause on Audio Interrupt. Hide Members-Only Shorts and Shorts Search Filter Fix require Morphe's native Hide Shorts components patch. Uses Morphe's native Navigation bar options for Search and Subscriptions shortcut controls. Intentionally excludes Custom DPI, Dual Captions, Disable Auto Chapters, and the experimental Channel-Side Action Buttons layout patch. Source commit 319a6d6b2c736fdd36220b58451ebf22b64029f0; CI run 53313468266. Device-side runtime verification is pending.",
-  "download_url": "https://github.com/dlgudtjq123-collab/morphe-youtube-patches-release/releases/download/v0.1.37/patches-0.1.37.mpp",
+  "created_at": "2027-01-02T15:48:10Z",
+  "description": "Automated test build for YouTube 21.35.448 with ten distinct custom patches. Show Upload Dates requires Morphe's Translate posts patch and native Hide upload time disabled. Turn Morphe Ignore audio focus off when using Pause on Audio Interrupt. Hide Members-Only Shorts and Shorts Search Filter Fix require Morphe's native Hide Shorts components patch. Uses Morphe's native Navigation bar options for Search and Subscriptions shortcut controls. Intentionally excludes Custom DPI, Dual Captions, Disable Auto Chapters, and the experimental Channel-Side Action Buttons layout patch. Source commit 5ed174934829aaedc3d7dcda46f69334dd915123; CI run 53319392631. Device-side runtime verification is pending.",
+  "download_url": "https://github.com/dlgudtjq123-collab/morphe-youtube-patches-release/releases/download/v0.1.38/patches-0.1.38.mpp",
   "signature_download_url": "",
-  "version": "0.1.37"
+  "version": "0.1.38"
 }
