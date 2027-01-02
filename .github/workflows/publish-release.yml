@@ -1,5 +1,5 @@
 name: Publish successful Morphe MPP builds automatically
-# Publish the exact version embedded in the latest successful ten-patch MPP artifact.
+# Publish the exact version embedded in the latest successful eleven-patch MPP artifact.
 # Re-run publisher after a verified custom-patch build.
 
 on:
@@ -162,7 +162,7 @@ jobs:
           Source artifact ID: ${SOURCE_ARTIFACT_ID}
           Source commit: ${SOURCE_SHA}
 
-          CI build, ten-patch discovery, standalone MPP archive integrity, Korean and English setting checks, and required patch resource checks passed.
+          CI build, eleven-patch discovery, standalone MPP archive integrity, Korean and English setting checks, and required patch resource checks passed. The new Channel-Side Action Buttons patch requires Morphe's native Restore old video action bar patch.
           Device-side runtime behavior is still being tested. This release is marked as a pre-release and may be promoted to a stable release after device verification.
           EOF
           )"
@@ -176,7 +176,7 @@ jobs:
           metadata_sha="$(gh api "repos/${PUBLIC_REPO}/contents/patches-bundle.json" --jq '.sha')"
           download_url="https://github.com/${PUBLIC_REPO}/releases/download/${tag}/${asset}"
           created_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          description="Automated test build for YouTube 21.35.448 with ten distinct custom patches. Show Upload Dates requires Morphe's Translate posts patch and native Hide upload time disabled. Turn Morphe Ignore audio focus off when using Pause on Audio Interrupt. Uses Morphe's native Navigation bar options for Search and Subscriptions shortcut controls. Intentionally excludes Custom DPI, Dual Captions, and Disable Auto Chapters. Source commit ${SOURCE_SHA}; CI run ${SOURCE_RUN_ID}. Device-side runtime verification is pending."
+          description="Automated test build for YouTube 21.35.448 with eleven distinct custom patches. Channel-Side Action Buttons keeps channel information and Like, Dislike, and Share actions in one horizontal row and requires Morphe's native Restore old video action bar patch. Show Upload Dates requires Morphe's Translate posts patch and native Hide upload time disabled. Turn Morphe Ignore audio focus off when using Pause on Audio Interrupt. Uses Morphe's native Navigation bar options for Search and Subscriptions shortcut controls. Intentionally excludes Custom DPI, Dual Captions, and Disable Auto Chapters. Source commit ${SOURCE_SHA}; CI run ${SOURCE_RUN_ID}. Device-side layout verification is pending."
 
           python3 - "$created_at" "$description" "$download_url" "$version" \
             > "$RUNNER_TEMP/morphe-release/patches-bundle.json" <<'PY'
@@ -201,9 +201,10 @@ jobs:
 
           echo "Published $tag from successful source run $SOURCE_RUN_ID."
 
-# The publisher consumes only the latest successful ten-patch source artifact.
+# The publisher consumes only the latest successful eleven-patch source artifact.
 # Recheck the publisher after the verified v0.1.25 MPP build.
 
 # Trigger publisher after verified source build v0.1.26.
 # Trigger publisher for verified source build v0.1.28.
 # Trigger publisher for verified source build v0.1.34.
+# Trigger publisher for verified source build v0.1.36.
