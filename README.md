@@ -32,7 +32,7 @@ Other functions already present in Morphe, such as its flyout-menu, accessibilit
 
 ## Upstream basis
 
-Cross-checked on January 1, 2027 against [Anddea v5.0.0](https://github.com/anddea/revanced-patches/releases/tag/v5.0.0), [Reseam v1.26.0](https://github.com/Reseam/patches/releases/tag/v1.26.0), and the Morphe v2.9.0-dev.8 target baseline.
+Cross-checked on January 2, 2027 against [Anddea v5.0.0](https://github.com/anddea/revanced-patches/releases/tag/v5.0.0), [Reseam v1.26.0](https://github.com/Reseam/patches/releases/tag/v1.26.0), and the Morphe v2.9.0-dev.10 target baseline.
 
 - Six patches adapt Anddea features: Shorts dimming, description auto-expand, Shorts control background removal, comments scroll-to-top, timestamp quality menu, and Visual Preferences Icons.
 - Pause on Audio Interrupt and Show Upload Dates are independent Morphe-targeted implementations of features also available in Reseam. They are not binary copies of the newer Reseam runtime.
@@ -44,7 +44,7 @@ Anddea v5.0.0 uses a different patch runtime, and Reseam v1.26.0 lists YouTube 2
 
 - Package: `com.google.android.youtube`
 - YouTube: `21.35.448`
-- Morphe Patches baseline: `2.9.0-dev.8`
+- Morphe Patches baseline: `2.9.0-dev.10`
 
 ## Installation
 
